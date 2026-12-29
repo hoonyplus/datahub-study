@@ -36,6 +36,7 @@ DataHub는 LinkedIn에서 시작해 2020년 오픈소스로 공개된 **3세대 
 | [README.md](README.md) | 저장소 소개, 기준 버전, 아키텍처 한눈에 보기, 심층 분석 로드맵 |
 | [docs/01-overview-and-architecture.md](docs/01-overview-and-architecture.md) | DataHub 개요, 3대 설계 철학 상세, 전체 데이터 흐름, 1~2세대 카탈로그와의 차이 |
 | [docs/02-module-map.md](docs/02-module-map.md) | 루트 디렉터리 기준 실제 모듈 지도(역할·언어·연동 지점) |
+| [docs/03-metadata-model.md](docs/03-metadata-model.md) | 메타데이터 모델 — Entity·Aspect·Relationship·URN, `metadata-models` PDL(769파일), `entity-registry.yml`(엔티티 75개·aspect 연결 667개), 모델 확장 방법 |
 
 ## 한눈에 보는 아키텍처
 
@@ -108,7 +109,7 @@ flowchart LR
 - **저장·반영(Serve)**: `datahub-gms`(Metadata Service)가 문서 저장소에 커밋하고, 커밋된 변경은 MCL(Metadata Change Log)로 Kafka에 발행되어 `mae-consumer-job`이 검색 인덱스·그래프 인덱스에 반영합니다.
 - **소비(Consume)**: GraphQL/REST/검색·그래프 질의 API, React UI, `datahub-actions` 자동화, 그리고 MCP(`/mcp`)를 통해 AI 에이전트가 읽고 씁니다.
 
-자세한 흐름과 설계 철학은 [docs/01-overview-and-architecture.md](docs/01-overview-and-architecture.md), 모듈별 역할은 [docs/02-module-map.md](docs/02-module-map.md)를 보세요.
+자세한 흐름과 설계 철학은 [docs/01-overview-and-architecture.md](docs/01-overview-and-architecture.md), 모듈별 역할은 [docs/02-module-map.md](docs/02-module-map.md), 메타데이터 모델(Entity·Aspect·URN·관계)은 [docs/03-metadata-model.md](docs/03-metadata-model.md)를 보세요.
 
 ## 로컬에서 4개 명령으로 실행 (README 기준)
 
@@ -136,7 +137,7 @@ claude mcp add --transport http datahub http://localhost:9002/mcp
 
 - [x] **01. 개요와 아키텍처** — 3대 설계 철학, 전체 데이터 흐름, 1~2세대 카탈로그와의 차이
 - [x] **02. 모듈 지도** — 루트 디렉터리 45개 기준 역할·언어·연동 지점
-- [ ] **03. 메타데이터 모델** — Entity·Aspect·Relationship·URN, `metadata-models` PDL, `entity-registry.yml`(엔티티 75개), 모델 확장 방법
+- [x] **03. 메타데이터 모델** — Entity·Aspect·Relationship·URN, `metadata-models` PDL 769파일(@Aspect 282·@Relationship 144), `entity-registry.yml`(엔티티 75개, aspect 연결 667항목·고유 204개), 모델 확장 방법(포크 vs 커스텀 저장소 플러그인)
 - [ ] **04. Serving Tier(GMS)** — `metadata-service` 서블릿 구성, REST.li vs GraphQL, `metadata-auth`, 검색·그래프 질의 라우팅
 - [ ] **05. 수집 파이프라인** — `metadata-ingestion`의 recipe·source/sink/extractor/transformer, Airflow·Dagster·Prefect·GX 플러그인, Spark 리니지
 - [ ] **06. 이벤트와 비동기 처리** — MCP/MCL 스키마(`metadata-events`), `mce-consumer-job`·`mae-consumer-job`·`pe-consumer`, URN 키 순서 보장
@@ -155,5 +156,7 @@ claude mcp add --transport http datahub http://localhost:9002/mcp
 - 컴포넌트 개요: [`docs/components.md`](https://github.com/datahub-project/datahub/blob/master/docs/components.md)
 - 개념 사전: [`docs/what-is-datahub/datahub-concepts.md`](https://github.com/datahub-project/datahub/blob/master/docs/what-is-datahub/datahub-concepts.md)
 - 엔티티 레지스트리: [`metadata-models/src/main/resources/entity-registry.yml`](https://github.com/datahub-project/datahub/blob/master/metadata-models/src/main/resources/entity-registry.yml)
+- 메타데이터 모델 문서: [`docs/modeling/metadata-model.md`](https://github.com/datahub-project/datahub/blob/master/docs/modeling/metadata-model.md)
+- 모델 확장 문서: [`docs/modeling/extending-the-metadata-model.md`](https://github.com/datahub-project/datahub/blob/master/docs/modeling/extending-the-metadata-model.md)
 - 3세대 카탈로그 배경 글(LinkedIn Engineering, 2020-12-07): <https://engineering.linkedin.com/blog/2020/datahub-popular-metadata-architectures-explained>
 - 공식 문서 사이트: <https://docs.datahub.com>
